@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -6,89 +5,229 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>伊漾的蝦皮好康省錢站</title>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: "Microsoft JhengHei", sans-serif;
     background: #0d0d0d;
-    color: #ffffff;
+    color: #fff;
 }
 
 header {
     text-align: center;
-    padding: 25px 15px;
+    padding: 28px 15px;
     background: linear-gradient(135deg,#ff4dc4,#8a2be2);
-    font-size: 22px;
+    font-size: 25px;
     font-weight: bold;
 }
 
-.section {
-    padding: 25px 20px;
+.converter {
+    width: min(760px, calc(100% - 32px));
+    margin: 65px auto;
+    padding: 38px;
+    background: #191919;
+    border: 1px solid #39253d;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(180,50,200,.12);
 }
 
-.section h2 {
-    border-left: 5px solid #ff4dc4;
-    padding-left: 10px;
-    margin-bottom: 20px;
-}
-
-.coupon-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.coupon-box {
-    flex: 1;
-    min-width: 0;
-    background: #1a1a1a;
-    padding: 15px 10px;
-    border-radius: 12px;
+h1 {
     text-align: center;
-    margin-bottom: 10px;
+    font-size: 34px;
+    margin: 0 0 12px;
+    color: #ff70d2;
 }
 
-.coupon-title {
+.subtitle {
+    text-align: center;
+    color: #aaa;
     font-size: 15px;
-    margin-bottom: 15px;
-    color: #ff4dc4;
+    margin-bottom: 30px;
+}
+
+.input-label {
+    display: block;
+    font-size: 17px;
     font-weight: bold;
+    margin-bottom: 12px;
+}
+
+textarea {
+    width: 100%;
+    height: 180px;
+    resize: vertical;
+    background: #101010;
+    border: 1px solid #494049;
+    border-radius: 12px;
+    padding: 18px;
+    color: white;
+    font-size: 15px;
+    line-height: 1.8;
+    outline: none;
+    font-family: inherit;
+}
+
+textarea:focus {
+    border-color: #e65bc5;
+}
+
+.counter {
+    text-align: right;
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.counter.warning {
+    color: #ff7676;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
 }
 
 button {
-    background: #8a2be2;
-    color: white;
     border: none;
-    padding: 12px 5px;
-    border-radius: 8px;
+    border-radius: 10px;
+    padding: 16px;
     cursor: pointer;
-    font-size: 14px;
-    transition: 0.3s;
-    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    transition: .2s;
 }
 
-button:hover {
+.convert-btn {
+    flex: 1;
+    background: linear-gradient(135deg,#ff4dc4,#8a2be2);
+    color: white;
+}
+
+.convert-btn:hover {
+    opacity: .85;
+    transform: translateY(-2px);
+}
+
+.clear-btn {
+    background: #333;
+    color: white;
+    padding: 16px 24px;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.results {
+    margin-top: 30px;
+    display: none;
+}
+
+.results h2 {
+    color: #ff70d2;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.result-item {
+    background: #252025;
+    border: 1px solid #493349;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.result-link {
+    display: block;
+    color: #ff9add;
+    font-size: 14px;
+    word-break: break-all;
+    margin-bottom: 12px;
+}
+
+.copy-btn {
+    background: #8a2be2;
+    color: white;
+    padding: 10px 18px;
+    font-size: 14px;
+}
+
+.copy-all {
+    width: 100%;
     background: #ff4dc4;
+    color: white;
+    margin-top: 8px;
+}
+
+.status {
+    text-align: center;
+    margin-top: 18px;
+    color: #ff9add;
+    font-size: 14px;
+}
+
+.social {
+    text-align: center;
+    padding: 10px 20px 50px;
+}
+
+.social h2 {
+    font-size: 20px;
+    margin-bottom: 22px;
 }
 
 .social-icons {
     display: flex;
     justify-content: center;
-    gap: 25px;
-    margin-top: 15px;
+    gap: 32px;
 }
 
 .social-icons a {
-    font-size: 32px;
-    color: #ff4dc4;
-    transition: 0.3s;
+    color: #ff70d2;
+    font-size: 34px;
+    transition: .2s;
 }
 
 .social-icons a:hover {
-    color: #8a2be2;
-    transform: scale(1.2);
+    color: #a65aff;
+    transform: scale(1.15);
+}
+
+@media(max-width:600px) {
+    header {
+        font-size: 21px;
+        padding: 23px 10px;
+    }
+
+    .converter {
+        margin: 35px auto;
+        padding: 24px 18px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    textarea {
+        height: 155px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .social {
+        padding-bottom: 40px;
+    }
 }
 </style>
 </head>
@@ -96,139 +235,229 @@ button:hover {
 <body>
 
 <header>
-伊漾的蝦皮好康省錢站
+    伊漾的蝦皮好康省錢站
 </header>
 
-<!-- 第一區：社群限定折扣碼 -->
-<div class="section">
-    <h2>社群限定折扣碼</h2>
-    <div class="coupon-row">
+<main class="converter">
 
-        <div class="coupon-box">
-            <div class="coupon-title">第一組$100-20</div>
-            <button onclick="claim1()">點擊複製領取</button>
-        </div>
+    <h1>版主連結轉換器</h1>
 
-        <div class="coupon-box">
-            <div class="coupon-title">第二組$100-20</div>
-            <button onclick="claim2()">點擊複製領取</button>
-        </div>
-
-        <div class="coupon-box">
-            <div class="coupon-title">第三組$100-20</div>
-            <button onclick="claim3()">點擊複製領取</button>
-        </div>
-
-        <div class="coupon-box">
-            <div class="coupon-title">第四組$100-20</div>
-            <button onclick="claim4()">點擊複製領取</button>
-        </div>
-
+    <div class="subtitle">
+        貼上蝦皮商品網址，一鍵產生專屬推廣連結
     </div>
-</div>
 
-<!-- 第二區：10月活動折扣碼 -->
-<div class="section">
-    <h2>活動折扣碼</h2>
-    <div class="coupon-row">
+    <label class="input-label" for="urls">
+        蝦皮商品網址
+    </label>
 
-        <div class="coupon-box">
-            <div class="coupon-title">iphone 5折券</div>
-            <button onclick="claimEvent1()">點擊複製領取</button>
-        </div>
+    <textarea id="urls"
+        placeholder="請貼上蝦皮商品網址，每行一個&#10;&#10;最多可同時轉換 5 個網址"></textarea>
 
-        <div class="coupon-box">
-            <div class="coupon-title">X</div>
-            <button onclick="claimEvent2()">點擊複製領取</button>
-        </div>
-
+    <div class="counter" id="counter">
+        已偵測到 0 個網址 / 最多 5 個
     </div>
-</div>
 
-<!-- 第三區：購物節加碼折扣碼 -->
-<div class="section">
-    <h2>購物節加碼折扣碼</h2>
-    <div class="coupon-row">
+    <div class="actions">
+        <button class="convert-btn" id="convertBtn"
+            onclick="convertLinks()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            點我轉換
+        </button>
 
-        <div class="coupon-box">
-            <div class="coupon-title">蝦皮VIP，iphone券</div>
-            <button onclick="claimMall1()">點擊複製領取</button>
-        </div>
-
-        <div class="coupon-box">
-            <div class="coupon-title">X</div>
-            <button onclick="claimMall2()">點擊複製領取</button>
-        </div>
-
+        <button class="clear-btn" onclick="clearAll()">
+            清除
+        </button>
     </div>
-</div>
 
-<!-- 社群連結 -->
-<div class="section">
+    <div class="status" id="status"></div>
+
+    <div class="results" id="results">
+        <h2>轉換完成！</h2>
+        <div id="resultList"></div>
+
+        <button class="copy-all" onclick="copyAll()">
+            <i class="fa-regular fa-copy"></i>
+            複製全部連結
+        </button>
+    </div>
+
+</main>
+
+<section class="social">
+
     <h2>社群連結</h2>
+
     <div class="social-icons">
 
-        <a href="https://openchat.line.me/tw/cover/4LBrOJtYyB72wC514AuXeoxuemBgeUZbHnfvDGvICRSvc_wpOpm3CXZau24" target="_blank">
+        <a href="https://openchat.line.me/tw/cover/4LBrOJtYyB72wC514AuXeoxuemBgeUZbHnfvDGvICRSvc_wpOpm3CXZau24"
+           target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-line"></i>
         </a>
 
-        <a href="https://www.instagram.com/_eevee_money" target="_blank">
+        <a href="https://www.instagram.com/_eevee_money"
+           target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-instagram"></i>
         </a>
 
-        <a href="https://www.threads.com/@_eevee_money" target="_blank">
+        <a href="https://www.threads.com/@_eevee_money"
+           target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-threads"></i>
         </a>
 
     </div>
-</div>
+
+</section>
 
 <script>
 
-// 第一區：四組社群限定折扣碼
+// Cloudflare Worker 部署完成後，填入 Worker 網址
+const WORKER_URL = "請填入你的Cloudflare-Worker網址";
 
-function claim1(){
-    navigator.clipboard.writeText("54VXP4UDF");
-    window.location.href = "https://s.shopee.tw/9KkKfWOx8D";
+let generatedLinks = [];
+
+const textarea = document.getElementById("urls");
+const counter = document.getElementById("counter");
+
+function getUrls() {
+    return [...new Set(
+        textarea.value
+        .split(/\s+/)
+        .map(url => url.trim())
+        .filter(Boolean)
+    )];
 }
 
-function claim2(){
-    navigator.clipboard.writeText("AVXLDH3XW");
-    window.location.href = "https://s.shopee.tw/9pgbGRN37K";
+textarea.addEventListener("input", () => {
+    const urls = getUrls();
+    counter.textContent =
+        `已偵測到 ${urls.length} 個網址 / 最多 5 個`;
+
+    counter.classList.toggle("warning", urls.length > 5);
+});
+
+async function convertLinks() {
+
+    const urls = getUrls();
+    const status = document.getElementById("status");
+    const btn = document.getElementById("convertBtn");
+
+    document.getElementById("results").style.display = "none";
+    generatedLinks = [];
+
+    if (urls.length === 0) {
+        status.textContent = "請先貼上蝦皮商品網址！";
+        return;
+    }
+
+    if (urls.length > 5) {
+        status.textContent = "一次最多只能轉換 5 個網址！";
+        return;
+    }
+
+    const invalid = urls.some(url => {
+        try {
+            const parsed = new URL(url);
+            return parsed.protocol !== "https:" ||
+                !/(^|\.)shopee\.(tw|co\.[a-z]{2}|[a-z]{2,3})$/i.test(parsed.hostname);
+        } catch {
+            return true;
+        }
+    });
+
+    if (invalid) {
+        status.textContent = "請確認貼上的都是正確的蝦皮商品網址！";
+        return;
+    }
+
+    if (WORKER_URL.includes("請填入")) {
+        status.textContent = "請先設定 Cloudflare Worker 網址，才能開始轉換。";
+        return;
+    }
+
+    btn.disabled = true;
+    status.textContent = "正在為你轉換連結，請稍候...";
+
+    try {
+
+        const response = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ urls })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !Array.isArray(data.links)) {
+            throw new Error(data.error || "轉換失敗");
+        }
+
+        generatedLinks = data.links.map(item =>
+            typeof item === "string" ? item : item.shortLink
+        ).filter(Boolean);
+
+        if (generatedLinks.length !== urls.length) {
+            throw new Error("回傳連結數量不正確，請重新測試。");
+        }
+
+        const resultList = document.getElementById("resultList");
+        resultList.innerHTML = "";
+
+        generatedLinks.forEach((link, index) => {
+
+            const item = document.createElement("div");
+            item.className = "result-item";
+
+            const title = document.createElement("strong");
+            title.textContent = `第 ${index + 1} 組連結`;
+
+            const linkText = document.createElement("span");
+            linkText.className = "result-link";
+            linkText.textContent = link;
+
+            const copyButton = document.createElement("button");
+            copyButton.className = "copy-btn";
+            copyButton.textContent = "複製連結";
+            copyButton.onclick = () => copyText(link, copyButton);
+
+            item.append(title, linkText, copyButton);
+            resultList.appendChild(item);
+        });
+
+        document.getElementById("results").style.display = "block";
+        status.textContent = "已成功產生專屬推廣連結！";
+
+    } catch (error) {
+        status.textContent = "轉換失敗：" + error.message;
+    } finally {
+        btn.disabled = false;
+    }
 }
 
-function claim3(){
-    navigator.clipboard.writeText("AFTQWV5J3");
-    window.location.href = "https://s.shopee.tw/9fNB48NgSJ";
+async function copyText(text, button) {
+    try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "已複製！";
+    } catch {
+        button.textContent = "複製失敗";
+    }
 }
 
-function claim4(){
-    navigator.clipboard.writeText("PV9DXNTNR");
-    window.location.href = "https://s.shopee.tw/AAJRf3LmRQ";
+async function copyAll() {
+    await copyText(generatedLinks.join("\n"),
+        document.querySelector(".copy-all"));
 }
 
-// 第二區活動功能
+function clearAll() {
+    textarea.value = "";
+    generatedLinks = [];
 
-function claimEvent1(){
-    navigator.clipboard.writeText("SVSP2611");
-    window.location.href = "https://s.shopee.tw/9AQ5F1vXaj";
-}
+    counter.textContent = "已偵測到 0 個網址 / 最多 5 個";
+    counter.classList.remove("warning");
 
-function claimEvent2(){
-    navigator.clipboard.writeText("618KOL");
-    window.location.href = "https://s.shopee.tw/6q0xpxNhxX";
-}
-
-// 第三區商城功能
-
-function claimMall1(){
-    navigator.clipboard.writeText("FMAPP2604");
-    window.location.href = "https://s.shopee.tw/gPtNXPlNK";
-}
-
-function claimMall2(){
-    navigator.clipboard.writeText("SHPAF99");
-    window.location.href = "https://s.shopee.tw/7pt5DJpsUt";
+    document.getElementById("results").style.display = "none";
+    document.getElementById("status").textContent = "";
 }
 
 </script>
