@@ -407,8 +407,11 @@ const invalid = urls.some(url => {
             const title = document.createElement("strong");
             title.textContent = `第 ${index + 1} 組連結`;
 
-            const linkText = document.createElement("span");
+            const linkText = document.createElement("a");
             linkText.className = "result-link";
+            linkText.href = link;
+            linkText.target = "_blank";
+            linkText.rel = "noopener noreferrer";
             linkText.textContent = link;
 
             const copyButton = document.createElement("button");
