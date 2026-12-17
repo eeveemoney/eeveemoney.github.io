@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -43,38 +44,37 @@ header {
 
 .coupon-item {
     background: #252025;
-    padding: 18px 12px;
-    border-radius: 10px;
+    padding: 20px 12px;
+    border-radius: 12px;
     margin-bottom: 15px;
 }
 
+.coupon-item:last-child {
+    margin-bottom: 0;
+}
+
 .coupon-title {
-    font-size: 21px;
+    font-size: 22px;
     font-weight: bold;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
     color: #ff4dc4;
 }
 
-.coupon-code {
-    font-size: 16px;
-    color: #ffffff;
-    margin-bottom: 12px;
-    letter-spacing: 1px;
-}
-
 button {
-    background: #8a2be2;
+    background: linear-gradient(135deg,#8a2be2,#ff4dc4);
     color: white;
     border: none;
-    padding: 12px 20px;
+    padding: 13px 25px;
     border-radius: 8px;
     cursor: pointer;
     font-size: 16px;
+    font-weight: bold;
     transition: 0.3s;
 }
 
 button:hover {
-    background: #ff4dc4;
+    transform: scale(1.04);
+    opacity: 0.9;
 }
 
 .social-icons {
@@ -103,6 +103,7 @@ button:hover {
 伊漾的蝦皮好康省錢站
 </header>
 
+<!-- 限時折扣碼 -->
 <div class="section">
 <h2>限時折扣碼</h2>
 
@@ -110,32 +111,32 @@ button:hover {
 
     <div class="coupon-item">
         <div class="coupon-title">滿 $100 折 $20</div>
-        <div class="coupon-code">折扣碼：18AHAF</div>
-        <button onclick="claimCoupon('18AHAF', 0)">
+        <button onclick="claimCoupon(0)">
+            <i class="fa-solid fa-gift"></i>
             點擊領取折扣碼
         </button>
     </div>
 
     <div class="coupon-item">
         <div class="coupon-title">滿 $299 折 $30</div>
-        <div class="coupon-code">折扣碼：EDM3T6ND</div>
-        <button onclick="claimCoupon('EDM3T6ND', 1)">
+        <button onclick="claimCoupon(1)">
+            <i class="fa-solid fa-gift"></i>
             點擊領取折扣碼
         </button>
     </div>
 
     <div class="coupon-item">
         <div class="coupon-title">滿 $399 折 $30</div>
-        <div class="coupon-code">折扣碼：1218MTOB1</div>
-        <button onclick="claimCoupon('1218MTOB1', 2)">
+        <button onclick="claimCoupon(2)">
+            <i class="fa-solid fa-gift"></i>
             點擊領取折扣碼
         </button>
     </div>
 
     <div class="coupon-item">
         <div class="coupon-title">滿 $699 折 $60</div>
-        <div class="coupon-code">折扣碼：1218MTOB2</div>
-        <button onclick="claimCoupon('1218MTOB2', 3)">
+        <button onclick="claimCoupon(3)">
+            <i class="fa-solid fa-gift"></i>
             點擊領取折扣碼
         </button>
     </div>
@@ -143,20 +144,21 @@ button:hover {
 </div>
 </div>
 
+<!-- 社群連結 -->
 <div class="section">
 <h2>社群連結</h2>
 
 <div class="social-icons">
 
-<a href="https://openchat.line.me/tw/cover/4LBrOJtYyB72wC514AuXeoxuemBgeUZbHnfvDGvICRSvc_wpOpm3CXZau24?utm_source=line-openchat-seo&utm_medium=search_keyword&utm_campaign=default" target="_blank">
+<a href="https://openchat.line.me/tw/cover/4LBrOJtYyB72wC514AuXeoxuemBgeUZbHnfvDGvICRSvc_wpOpm3CXZau24?utm_source=line-openchat-seo&utm_medium=search_keyword&utm_campaign=default" target="_blank" rel="noopener noreferrer">
 <i class="fa-brands fa-line"></i>
 </a>
 
-<a href="https://www.instagram.com/_eevee_money?igsh=aTluZmRyY2xpZ2g0&utm_source=qr" target="_blank">
+<a href="https://www.instagram.com/_eevee_money?igsh=aTluZmRyY2xpZ2g0&utm_source=qr" target="_blank" rel="noopener noreferrer">
 <i class="fa-brands fa-instagram"></i>
 </a>
 
-<a href="https://www.threads.com/@_eevee_money?igshid=NTc4MTIwNjQ2YQ==" target="_blank">
+<a href="https://www.threads.com/@_eevee_money?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">
 <i class="fa-brands fa-threads"></i>
 </a>
 
@@ -165,20 +167,37 @@ button:hover {
 
 <script>
 
-const couponLinks = [
-    "https://s.shopee.tw/807OEa1Na1",
-    "https://s.shopee.tw/807OEa1Na1",
-    "https://s.shopee.tw/807OEa1Na1",
-    "https://s.shopee.tw/807OEa1Na1"
+// 折扣碼設定
+const coupons = [
+    {
+        code: "18AHAF",
+        url: "https://s.shopee.tw/807OEa1Na1"
+    },
+    {
+        code: "EDM3T6ND",
+        url: "https://s.shopee.tw/807OEa1Na1"
+    },
+    {
+        code: "1218MTOB1",
+        url: "https://s.shopee.tw/807OEa1Na1"
+    },
+    {
+        code: "1218MTOB2",
+        url: "https://s.shopee.tw/807OEa1Na1"
+    }
 ];
 
-function claimCoupon(code, index) {
+function claimCoupon(index) {
 
-    navigator.clipboard.writeText(code).then(() => {
-        alert("折扣碼 " + code + " 已複製！");
-        window.location.href = couponLinks[index];
-    }).catch(() => {
-        alert("複製失敗，請手動複製折扣碼：" + code);
+    const coupon = coupons[index];
+
+    navigator.clipboard.writeText(coupon.code)
+    .then(() => {
+        alert("折扣碼已複製，現在為您前往蝦皮！");
+        window.location.href = coupon.url;
+    })
+    .catch(() => {
+        alert("複製失敗，請確認瀏覽器是否允許剪貼簿權限。");
     });
 
 }
