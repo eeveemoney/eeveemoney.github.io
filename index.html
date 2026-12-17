@@ -354,11 +354,11 @@ async function convertLinks() {
         return;
     }
 
-    const invalid = urls.some(url => {
+const invalid = urls.some(url => {
         try {
             const parsed = new URL(url);
             return parsed.protocol !== "https:" ||
-                !/(^|\.)shopee\.(tw|co\.[a-z]{2}|[a-z]{2,3})$/i.test(parsed.hostname);
+                !/(^|\.)(shopee\.(tw|co\.[a-z]{2}|[a-z]{2,3})|shp\.ee|shope\.ee)$/i.test(parsed.hostname);
         } catch {
             return true;
         }
